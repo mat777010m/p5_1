@@ -35,6 +35,35 @@ public class Main {
           continue;
         }
 
+        if (name.equalsIgnoreCase("aktualizuj")) {
+          System.out.print("podaj imie studenta do aktualizacji: ");
+          String studentName = scanner.nextLine();
+          System.out.print("podaj nazwisko studenta do aktualizacji: ");
+          String surname = scanner.nextLine();
+          if (s.findStudentByName(surname) != null) {
+            System.out.println(studentName + " " + surname + " znaleziony \n Podaj nowe dane studenta: \n Imie: ");
+            String newName = scanner.nextLine();
+            System.out.print("podaj nazwisko: ");
+            String newSurname = scanner.nextLine();
+            System.out.print("podaj wiek: ");
+            int newAge;
+            try {
+              newAge = Integer.parseInt(scanner.nextLine());
+            } catch (NumberFormatException e) {
+              System.out.println("wiek musi byc liczba calkowita");
+              continue;
+            }
+            System.out.print("podaj date: ");
+            String newDate = scanner.nextLine();
+            s.removeStudent(studentName, surname);
+            s.addStudent(new Student(newName, newSurname, newAge, newDate));
+            System.out.println("student zaktualizowany");
+          } else {
+            System.out.println("nie znaleziono studenta");
+          }
+          continue;
+        }
+
         System.out.print("podaj nazwisko: ");
         String surname = scanner.nextLine();
 
