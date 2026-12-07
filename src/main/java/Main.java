@@ -16,10 +16,23 @@ public class Main {
       Service s = new Service();
 
       while (true) {
-        System.out.print("podaj imie studenta lub 'wypisz': ");
+        System.out.print("podaj imie studenta, 'usun' lub 'wypisz': ");
         String name = scanner.nextLine();
         if (name.equalsIgnoreCase("wypisz")) {
           break;
+        }
+
+        if (name.equalsIgnoreCase("usun")) {
+          System.out.print("podaj imie studenta do usuniecia: ");
+          String studentName = scanner.nextLine();
+          System.out.print("podaj nazwisko studenta do usuniecia: ");
+          String surname = scanner.nextLine();
+          if (s.removeStudent(studentName, surname)) {
+            System.out.println(studentName + " " + surname + " usuniety");
+          } else {
+            System.out.println("nie znaleziono studenta");
+          }
+          continue;
         }
 
         System.out.print("podaj nazwisko: ");

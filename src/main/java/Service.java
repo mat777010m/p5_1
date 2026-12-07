@@ -39,4 +39,28 @@ public class Service {
     }
     return null;
   }
+
+  public boolean removeStudent(String name, String surname) throws IOException {
+    var lines = new ArrayList<String>();
+    boolean removed = false;
+    try (var reader = new BufferedReader(new FileReader("db.txt"))) {
+      String line;
+      while ((line = reader.readLine()) != null) {
+        String[] data = line.split(" ", 3);
+        if (!removed && data.length >= 2 && data[0].equals(name) && data[1].equals(surname)) {
+          removed = true;
+        } else {
+          lines.add(line);
+        }
+      }
+    }
+
+    try (var writer = new BufferedWriter(new FileWriter("db.txt"))) {
+      for (String line : lines) {
+        writer.write(line);
+        writer.newLine();
+      }
+    }
+    return removed;
+  }
 }
