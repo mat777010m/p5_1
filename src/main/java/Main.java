@@ -16,7 +16,7 @@ public class Main {
       Service s = new Service();
 
       while (true) {
-        System.out.print("podaj imie studenta, 'usun' lub 'wypisz': ");
+        System.out.print("podaj imie studenta, 'aktualizuj ', 'usun' lub 'wypisz': ");
         String name = scanner.nextLine();
         if (name.equalsIgnoreCase("wypisz")) {
           break;
